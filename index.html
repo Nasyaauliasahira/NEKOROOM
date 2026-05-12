@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cozy Room Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cozyBg: "#1a1025",
+              warm: "#f5c97a",
+              lilac: "#c4a5f5",
+              neonPink: "#ff7eb3"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="bg-cozyBg overflow-hidden">
+    <div id="app" class="relative w-screen h-screen">
+      <canvas id="scene-canvas" class="w-full h-full"></canvas>
+
+      <div id="fade-overlay" class="absolute inset-0 bg-black pointer-events-none"></div>
+
+      <div class="absolute inset-0 pointer-events-none text-white font-[Nunito]">
+        <div class="absolute bottom-4 left-4 pointer-events-auto flex items-center gap-2">
+          <button id="day-toggle" class="glass-button !rounded-full w-11 h-11" title="Toggle day/night mode">☀️</button>
+          <button id="settings-toggle" class="glass-button !rounded-full w-11 h-11">⚙</button>
+          <div id="settings-panel" class="hidden mt-3 glass-card cozy-panel rounded-[1.6rem] border border-white/20 p-4 w-64 opacity-0 translate-y-2">
+            <div class="text-xs uppercase tracking-[0.3em] text-white/55 mb-3">Ambient mix</div>
+            <label class="setting-row">Bloom <input id="bloom-range" type="range" min="0" max="1" step="0.01" value="0.42" /></label>
+            <label class="setting-row">Fog <input id="fog-range" type="range" min="0" max="0.05" step="0.001" value="0.019" /></label>
+            <label class="setting-row">Music <input id="music-range" type="range" min="0" max="1" step="0.01" value="0.4" /></label>
+            <label class="setting-row">Rain <input id="rain-range" type="range" min="0" max="1" step="0.01" value="0.3" /></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
